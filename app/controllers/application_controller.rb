@@ -1,14 +1,16 @@
 class ApplicationController < ActionController::Base
-  before_action :authenticate_user
+  before_action :authorize_request
   attr_reader :current_user
 
-  private
-
-  def authenticate_user
+  
+  def authorize_request
     header = request.headers['Authorization']
-    token = header&.split(' ')&.last
-    payload = JsonWebToken.decode(token)
-    @current_user = User.find_by(id: payload['user_id']) if payload
-    render json: { error: 'Unauthorized' }, status: :unauthorized unless @current_user
+    token = header&.split(' ')&.last if header
+
+    decoded = JsonWebToken.decode(token)
+    @current_user = User.find(decoded[:user_id]) if decoded
+    
+  rescue
+    render json: {error: 'Unauthorized'}, status: :unauthorized
   end
 end

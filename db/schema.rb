@@ -33,11 +33,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_06_133820) do
     t.datetime "created_at", null: false
     t.text "description"
     t.string "priority"
-    t.integer "project_id"
     t.string "status", default: "pending"
     t.string "title"
     t.datetime "updated_at", null: false
-    t.index ["project_id"], name: "index_tasks_on_project_id"
   end
 
   create_table "tasks_users", id: false, force: :cascade do |t|

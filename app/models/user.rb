@@ -2,7 +2,7 @@ class User < ApplicationRecord
 
   has_secure_password
 
-  validates :name, :email, :password_digest, presence:true
+  validates :name, :email, presence:true
   validates :email, uniqueness:true
-  validates :password_digest, length: {minimum:6, maximum:10}
+  validates :password, length: {minimum:6}
 end

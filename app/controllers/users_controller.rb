@@ -2,7 +2,7 @@ class UsersController < ApplicationController
 
   skip_before_action :verify_authenticity_token
 
-  before_action :authorize_request, except: :create
+  before_action :authorize_request, except: [:create]
   before_action :set_user, except: %i[ create index]
 
   def index
@@ -11,7 +11,6 @@ class UsersController < ApplicationController
   end
 
   def show
-    @user = User.find(params[:id])
     render json: @user
   end
 
@@ -21,9 +20,10 @@ class UsersController < ApplicationController
   end
 
   def create
+
     @user = User.new(user_params)
     if @user.save
-      render json: @user, status: :created, location: @user
+      render json: @user, status: :created
     else
       render json: @user.errors, status: :unprocessable_entity
     end
@@ -47,13 +47,13 @@ class UsersController < ApplicationController
   private
 
   def set_user
-    @user = @user.find(params[:id])
+    @user = User.find(params[:id])
   rescue ActiveRecord::RecordNotFound
     render json: {errors: 'User not found'}, status: :not_found
   end
 
   def user_params
-    params.require(:user).permit(:name, :email, :password_digest, :type)
+    params.require(:user).permit(:name, :email, :password, :type)
   end
 
 end
