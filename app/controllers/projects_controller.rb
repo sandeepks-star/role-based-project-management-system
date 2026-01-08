@@ -1,5 +1,8 @@
 class ProjectsController < ApplicationController
-  before_action :authorize_manager, only: [:new, :create]
+
+  skip_before_action :verify_authenticity_token
+
+  before_action :authorize_manager!, only: [ :create ]
 
   def index
     @projects = Project.all
@@ -25,12 +28,6 @@ class ProjectsController < ApplicationController
   end
 
   private
-
-  def authorize_manager
-    unless current_user.manager?
-      render json: {message: "You are not authorised to create projects"}
-    end
-  end
 
   def project_params
     params.require(:project).permit(:project_name, :start_date, :end_date, :status, :assignee)

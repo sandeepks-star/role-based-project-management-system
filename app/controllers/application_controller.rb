@@ -13,4 +13,11 @@ class ApplicationController < ActionController::Base
   rescue
     render json: {error: 'Unauthorized'}, status: :unauthorized
   end
+
+  def authorize_manager!
+    unless @current_user.is_a?(Manager)
+      render json: {error: 'Only manager allowed'}, status: :unauthorized
+    end
+  end
+
 end

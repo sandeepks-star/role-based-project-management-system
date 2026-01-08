@@ -2,6 +2,9 @@ class AuthenticationController < ApplicationController
   skip_before_action :verify_authenticity_token
   skip_before_action :authorize_request,only: [:login]
 
+  def new
+  end
+
   def login
     @user = User.find_by_email(params[:email])
 
