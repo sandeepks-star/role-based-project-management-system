@@ -1,0 +1,56 @@
+<div style="border: 2px solid black; height: 100vh; display: flex; justify-content: center; align-items: center;">
+
+  <div style="max-width: 100%; width: 300px; border: 2px solid black; padding: 20px; display: flex; flex-direction: column; align-items: center; border-radius: 20px;">
+
+    <h1>Create Projects</h1>
+
+    <%= form_with model: @project, local: true do |form| %>
+
+      <div style="margin-bottom: 10px;">
+        <%= form.label :project_name, "Project Name: " %>
+        <br>
+        <%= form.text_field :project_name %>
+      </div>
+
+      <br>
+
+      <div style="margin-bottom: 10px;">
+        <%= form.label :start_date, "Project Start Date: " %>
+        <br>
+        <%= form.date_field :start_date %>
+      </div>
+
+      <br>
+
+      <div style="margin-bottom: 10px;">
+        <%= form.label :end_date, "Project End Date: " %>
+        <br>
+        <%= form.date_field :end_date %>
+      </div >
+
+
+      <br>
+
+      <div style="margin-bottom: 10px;">
+        <%= form.label :status, "Status: " %>
+
+        <%= form.select :status, [
+          "Pending",
+          "In-Progress",
+          "Completed"
+          ]
+        %>
+      </div>
+
+      <div>
+        <%= form.label :developer_ids, "Developers:" %>
+        <%= form.collection_select :developer_id, Developer.order(:name),:id,:name, include_blank: true%>
+      </div>
+
+
+
+      <%= form.submit "Create" %>
+
+    <% end %>
+  </div>
+</div>

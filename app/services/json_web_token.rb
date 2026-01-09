@@ -8,7 +8,6 @@ class JsonWebToken
 
   def self.decode(token)
     decoded = JWT.decode(token, SECRET_KEY)[0]
-    HashWithInDifferentAccess.new(decoded)
   rescue
     nil
   end

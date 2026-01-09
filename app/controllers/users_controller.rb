@@ -1,12 +1,10 @@
 class UsersController < ApplicationController
 
-  skip_before_action :verify_authenticity_token
-
   before_action :authorize_request, except: [:create]
 
 
   def show
-    render json: @user
+    @user = User.find(params[:id])
   end
 
   def new

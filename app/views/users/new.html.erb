@@ -1,6 +1,6 @@
 <div style="border: 2px solid black; height: 100vh; display: flex; justify-content: center; align-items: center;">
 
-  <div style="max-width: 100%; border: 2px solid black; padding: 20px; display: flex; flex-direction: column; align-items: center; border-radius: 20px;">
+  <div style="max-width: 100%; width: 300px; border: 2px solid black; padding: 20px; display: flex; flex-direction: column; align-items: center; border-radius: 20px;">
 
     <h1>Sign Up</h1>
 
@@ -8,18 +8,27 @@
 
       <div style="margin-bottom: 10px;">
         <%= form.label :name, "Name: " %>
+        <br>
         <%= form.text_field :name %>
       </div>
 
+      <br>
+
       <div style="margin-bottom: 10px;">
         <%= form.label :email, "Email: " %>
+        <br>
         <%= form.email_field :email %>
       </div>
 
+      <br>
+
       <div style="margin-bottom: 10px;">
         <%= form.label :password, "Password: " %>
+        <br>
         <%= form.password_field :password %>
       </div>
+
+      <br>
 
       <div style="margin-bottom: 10px;">
         <%= form.label :type, "Type: " %>
@@ -37,6 +46,13 @@
 
 
       <%= form.submit "Sign-Up" %>
+
+      <div>
+        <br>
+        <%= link_to "Click Here", new_login_path %>
+        to Login
+      </div>
+
     <% end %>
   </div>
 </div>

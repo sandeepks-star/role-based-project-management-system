@@ -1,0 +1,63 @@
+<div style="padding: 15px; margin: 15px">
+  <div style="display: flex; align-items: center; justify-content: space-between">
+  <div>
+    <h1>
+      All projects
+    </h1>
+  </div>
+
+  <div>
+    <%= button_to "Create new Project", new_project_path, method: :get %>
+  </div>
+
+</div>
+
+<div>
+  <table>
+
+    <tr>
+      <th>
+        Project Id
+      </th>
+      <th>
+        Project Name
+      </th>
+      <th>
+        Start Date
+      </th>
+      <th>
+        End Date
+      </th>
+      <th>
+        Priority
+      </th>
+    </tr>
+
+    <% @projects.each do |project| %>
+      <tr>
+        <td>
+          <%= project.id %>
+        </td>
+
+        <td>
+          <%= project.project_name %>
+        </td>
+
+        <td>
+          <%= project.start_date %>
+        </td>
+
+        <td>
+          <%= project.end_date %>
+        </td>
+
+        <td>
+          <%= project.status %>
+        </td>
+      </tr>
+
+    <% end %>
+  </table>
+
+</div>
+</div>

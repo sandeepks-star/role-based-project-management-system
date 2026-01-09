@@ -1,2 +1,10 @@
-<h1>Managers#show</h1>
-<p>Find me in app/views/managers/show.html.erb</p>
+<div>
+  <p>Create Project</p>
+  <%= link_to "Create Project", new_project_path%>
+</div>
+
+<div>
+  <p>Click here to logout</p>
+  <%= button_to "Log out", logout_path, method: :delete %>
+
+</div>
